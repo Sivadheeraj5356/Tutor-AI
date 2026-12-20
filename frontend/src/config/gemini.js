@@ -11,7 +11,8 @@ import {
     HarmBlockThreshold,
   } from "@google/generative-ai";
   
-  const apiKey = "AIzaSyCa9FnjVAw5ZKJ0JNRr7Tvx8_EWhOJDRZE";
+  // The Gemini key is injected at build time from the environment and is never committed.
+const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
   const genAI = new GoogleGenerativeAI(apiKey);
   
   const model = genAI.getGenerativeModel({
